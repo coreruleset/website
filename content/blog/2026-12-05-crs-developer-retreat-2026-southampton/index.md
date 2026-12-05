@@ -18,9 +18,9 @@ Every year, the CRS core team gets together in one place for a week and writes a
 
 From 8 to 15 November, the team met for the [CRS Developer Retreat 2026](https://github.com/coreruleset/coreruleset/wiki/Dev-Retreat-2026) at the Leonardo Hotel in Southampton, on the south coast of England. The [agenda](https://github.com/coreruleset/coreruleset/wiki/Dev-Retreat-2026-Topics) had eleven weeklong projects and nine discussions. We didn't finish all of it. We did spend a lot of the week on architecture decision records (ADRs): 37 SecLang specification ADRs were accepted, and by Friday the 13th our new rule language had a parser.
 
-### The setting: mist, then rain, then more rain
+### The setting: mist, rain, and one surprise
 
-The wiki promised "daytime temperatures of around 10-15 °C and expect some rain 🌧️". The forecast table was more honest: *MIST* on Sunday, *MIST* on Monday, and rain or cloud on most days after that. Southampton did not let us down. On the bright side, nobody wanted to skip a work session to sit outside, so the weather helped the productivity numbers.
+The wiki promised "daytime temperatures of around 10-15 °C and expect some rain 🌧️". The forecast table was more honest: *MIST* on Sunday, *MIST* on Monday, and rain or cloud on most days after that, Thursday included. On the bright side, nobody wanted to skip a work session to sit outside, so the weather helped the productivity numbers. The one surprise came on Thursday afternoon, but we'll get to that.
 
 Andrew Howe organised the retreat, and the people in the room were Andrew, Ervin Hegedüs, Franziska Bühler (from Tuesday), Matteo Pace, Max Leske, Christian Folini (from Wednesday night to Saturday morning) and me.
 
@@ -54,6 +54,8 @@ On Tuesday afternoon we went to the SeaCity Museum, which tells Southampton's ma
 
 Franziska joined on Tuesday afternoon, just in time for dinner at Mamacitas.
 
+{{< figure src="/images/2026/11/dev-retreat-2026-mamacitas.jpg" caption="Drinks menus first, rule reviews later: dinner at Mamacitas" >}}
+
 ### Wednesday: the visitors who weren't
 
 Wednesday was supposed to be visitors' day. We invited sponsor companies, OWASP HQ and the Coraza and ModSecurity maintainers, prepared a shortlist of results to show them, and booked lunch for everyone.
@@ -83,7 +85,13 @@ Thursday was for big-picture discussions. In the morning we went through **GOVER
 
 The result is now a pull request: [GOVERNANCE.md](https://github.com/coreruleset/coreruleset/pull/4994) lists the roles needed to run CRS (rules and research, security, tooling, releases, community, infrastructure and documentation), who holds each one, and roughly how much time each takes. Some roles are still marked `TBD`. If you want to help, the PR is a good place to volunteer for one.
 
-After a guided tour of Southampton's Old Town, we discussed the **[Roadmap 2026-2027](https://github.com/coreruleset/coreruleset/wiki/Dev-Retreat-Roadmap-2026%E2%80%902027)**. The main proposal is simple to state and big in scope: **v5 is the move to CRSLang**. CRSLang becomes the source of the rule set and SecLang becomes a generated output. The major version marks the change of format, not a batch of rule changes. The promise is behavioural equivalence: same rule IDs, same detections and same anomaly scores as the last v4 release, so your rule exclusions keep working.
+In the afternoon, the forecast said rain, and Southampton gave us a perfectly blue sky for our guided tour of the Old Town. We walked past the medieval walls, the Westgate and the Bargate, past timber-framed houses that were old long before anyone wrote a regular expression. Our guide had stories for every corner, and for once nobody asked about false positives.
+
+{{< figure src="/images/2026/11/dev-retreat-2026-old-town-tour.jpg" caption="Listening to our guide in Southampton's Old Town" >}}
+
+{{< gallery title="Southampton Old Town" >}}
+
+Back at the hotel, we discussed the **[Roadmap 2026-2027](https://github.com/coreruleset/coreruleset/wiki/Dev-Retreat-Roadmap-2026%E2%80%902027)**. The main proposal is simple to state and big in scope: **v5 is the move to CRSLang**. CRSLang becomes the source of the rule set and SecLang becomes a generated output. The major version marks the change of format, not a batch of rule changes. The promise is behavioural equivalence: same rule IDs, same detections and same anomaly scores as the last v4 release, so your rule exclusions keep working.
 
 <!-- TODO: roadmap decisions as recorded by the room -->
 
