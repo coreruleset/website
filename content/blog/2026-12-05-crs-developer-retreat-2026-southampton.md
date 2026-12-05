@@ -12,7 +12,7 @@ title: 'Mist, Pies and Parsers: The CRS Developer Retreat 2026 in Southampton'
 slug: 'crs-developer-retreat-2026-southampton'
 ---
 
-<!-- TODO: group photo -->
+{{< figure src="/images/2026/11/dev-retreat-2026-group.jpg" caption="The CRS core team in Southampton, in matching shirts for once" >}}
 
 Every year, the CRS core team gets together in one place for a week and writes an agenda that would keep a much larger team busy for a year. Every year we get through part of it. This year was no exception.
 
@@ -29,6 +29,8 @@ Andrew Howe organised the retreat, and the people in the room were Andrew, Ervin
 This retreat was organised in a new way. The rule was **humans decide, AI executes**. Each project had a small committee that made its decisions and reviewed what the AI agents produced. The agents did the slow work: analysis, drafts, regex-assembly changes, tests, corpus runs and PR preparation. Every morning started with a standup where the humans answered the agents' open questions, so the agents had direction for the rest of the day.
 
 Two rules made this work. Nothing AI-generated gets merged without review by a human who didn't write the prompt. And every project ends the week with merged PRs, or an issue with an owner. "To be continued" without an owner doesn't count.
+
+{{< figure src="/images/2026/11/dev-retreat-2026-working.jpg" caption="Humans deciding, agents executing: a typical working session in the meeting room" >}}
 
 ### Sunday: arrivals and the vote
 
@@ -123,6 +125,8 @@ The room was "Legend of the Cursed Waters", a pirate adventure, and we escaped w
 
 Dinner was at Hokkaido, Christian's last evening with us.
 
+{{< figure src="/images/2026/11/dev-retreat-2026-hokkaido.jpg" caption="Paper umbrellas, golden koi and an early Christmas tree at Hokkaido" >}}
+
 ### Saturday: review, merge, wrap-up
 
 Saturday was for the last reviews and merges. [AGENTS.md](https://github.com/coreruleset/coreruleset/pull/4956), the repository guidance for AI coding agents, was merged, which suits a retreat run on the AI-assisted model. The release-provenance attestations from Monday's decision were merged too.
@@ -155,4 +159,3 @@ Thank you to Andrew for organising everything, from the venue to the restaurant 
 
 See you in Montevideo. Same agenda, probably.
 
-<!-- TODO: more photos -->
