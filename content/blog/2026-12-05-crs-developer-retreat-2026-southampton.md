@@ -117,7 +117,9 @@ Meanwhile, in the main repository, Coraza (on Caddy) joined the regression workf
 
 In the afternoon we went to an escape room. It seemed right for a team that spends its days helping requests get *in* to try getting *out* of somewhere for a change.
 
-<!-- TODO: did we escape? -->
+We escaped! Whatever the room was protecting, its security model didn't survive a team that reviews rules for a living. We have the photo to prove it.
+
+{{< figure src="/images/2026/11/escape-room.jpg" caption="Out in time: the CRS core team after escaping the escape room" >}}
 
 Dinner was at Hokkaido, Christian's last evening with us.
 
@@ -143,12 +145,14 @@ Here's the honest list. These projects are still waiting for their turn:
 
 Some work started but isn't finished, for example the PHP error data file cleanup ([#4952](https://github.com/coreruleset/coreruleset/pull/4952)) and more RCE fixes ([#4948](https://github.com/coreruleset/coreruleset/pull/4948), [#4944](https://github.com/coreruleset/coreruleset/pull/4944)). Following our own rule, each of these has an issue or PR with an owner.
 
-<!-- TODO: anything decided about Dev Retreat 2027 -->
+### Next year: across the Atlantic
+
+The wrap-up also settled where we meet next. The plan for the Dev Retreat 2027 is **Montevideo, Uruguay** 🇺🇾. Expect mate instead of tea, and asado instead of pies. In case the plan doesn't work out, **Budapest, Hungary** is the backup. We were there in 2023, so the team already knows the way.
 
 ### Thanks
 
 Thank you to Andrew for organising everything, from the venue to the restaurant bookings. Thanks to our sponsors, who make it possible for a volunteer team to meet in person once a year. And thanks to Southampton for the pies, the burgers, the curry and the very consistent weather.
 
-See you next year. Same agenda, probably.
+See you in Montevideo. Same agenda, probably.
 
 <!-- TODO: more photos -->
