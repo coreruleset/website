@@ -117,9 +117,9 @@ Meanwhile, in the main repository, Coraza (on Caddy) joined the regression workf
 
 In the afternoon we went to an escape room. It seemed right for a team that spends its days helping requests get *in* to try getting *out* of somewhere for a change.
 
-We escaped! Whatever the room was protecting, its security model didn't survive a team that reviews rules for a living. We have the photo to prove it.
+The room was "Legend of the Cursed Waters", a pirate adventure, and we escaped with the treasure and 53:28 on the clock. The chest was guarded by a chain of puzzles, and chains are something we know a thing or two about. We have the photo to prove it.
 
-{{< figure src="/images/2026/11/escape-room.jpg" caption="Out in time: the CRS core team after escaping the escape room" >}}
+{{< figure src="/images/2026/11/escape-room.jpg" caption="Treasure found, curse lifted: the CRS core team after escaping the Legend of the Cursed Waters" >}}
 
 Dinner was at Hokkaido, Christian's last evening with us.
 
