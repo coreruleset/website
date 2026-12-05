@@ -55,13 +55,9 @@ Franziska joined on Tuesday afternoon, just in time for dinner at Mamacitas.
 
 {{< figure src="/images/2026/11/dev-retreat-2026-mamacitas.jpg" caption="Drinks menus first, rule reviews later: dinner at Mamacitas" >}}
 
-### Wednesday: the visitors who weren't
+### Wednesday: SecLang spec day
 
-Wednesday was supposed to be visitors' day. We invited sponsor companies, OWASP HQ and the Coraza and ModSecurity maintainers, prepared a shortlist of results to show them, and booked lunch for everyone.
-
-Nobody came. 🦗
-
-We took it well. A lunch for guests who don't show up is still a lunch, and an afternoon set aside for visitors is a free afternoon. We spent it on the item that was waiting for the engine teams: the [SecLang specification](https://github.com/seclang-org/seclang-spec) ADRs.
+On Wednesday we worked through the [SecLang specification](https://github.com/seclang-org/seclang-spec) ADRs.
 
 SecLang is the rule language that ModSecurity v2, libmodsecurity3 and Coraza all implement, each a little differently. CRS runs into those differences all the time. The specification records each difference as an ADR and decides how the engines should behave. By the end of the week, **37 SecLang ADRs had moved from *proposed* to *accepted***: 27 on Monday, 9 on Wednesday and one more on Saturday. A few examples:
 
@@ -72,7 +68,7 @@ SecLang is the rule language that ModSecurity v2, libmodsecurity3 and Coraza all
 - **`ctl:ruleEngine=Off` is final for the transaction** ([ADR-0034](https://github.com/seclang-org/seclang-spec/blob/main/adr/0034-ruleengine-off-is-final.md)).
 - **JSON argument names are unspecified** ([ADR-0020](https://github.com/seclang-org/seclang-spec/blob/main/adr/0020-json-argument-names.md)). This is the root cause of the 930120 false positives from JSON keys ([#4810](https://github.com/coreruleset/coreruleset/issues/4810)). Instead of forcing one naming scheme on everyone, the spec points JSON access to a future `JSON` collection selected with JSONPath ([ADR-0044](https://github.com/seclang-org/seclang-spec/blob/main/adr/0044-json-collection.md), still proposed).
 
-Seven newer ADRs are still proposed, so the [full list](https://github.com/seclang-org/seclang-spec/tree/main/adr) is worth a look if you maintain an engine. We'd still love to hear from the engine teams. The invitation is open, and lunch is on us next time.
+Seven newer ADRs are still proposed, so the [full list](https://github.com/seclang-org/seclang-spec/tree/main/adr) is worth a look if you maintain an engine. Feedback from the engine teams is very welcome.
 
 <!-- TODO: outcome of the HTTP/3 Host header discussion, if it happened -->
 
