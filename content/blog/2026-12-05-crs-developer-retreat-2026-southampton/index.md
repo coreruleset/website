@@ -23,13 +23,13 @@ The wiki promised "daytime temperatures of around 10-15 °C and expect some rain
 
 Andrew Howe organised the retreat, and the people in the room were Andrew, Ervin Hegedüs, Franziska Bühler (from Tuesday), Matteo Pace, Max Leske, Christian Folini (from Wednesday night to Saturday morning) and me.
 
-### A new way of working
+### How we worked
 
-This retreat was organised in a new way. The rule was **humans decide, AI executes**. Each project had a small committee that made its decisions and reviewed what the AI agents produced. The agents did the slow work: analysis, drafts, regex-assembly changes, tests, corpus runs and PR preparation. Every morning started with a standup where the humans answered the agents' open questions, so the agents had direction for the rest of the day.
+Each project had a small committee that made its decisions and reviewed the work. Every morning started with a standup to settle open questions, so everyone had direction for the rest of the day.
 
-Two rules made this work. Nothing AI-generated gets merged without review by a human who didn't write the prompt. And every project ends the week with merged PRs, or an issue with an owner. "To be continued" without an owner doesn't count.
+Two rules made this work. Nothing gets merged without review by someone other than its author. And every project ends the week with merged PRs, or an issue with an owner. "To be continued" without an owner doesn't count.
 
-{{< figure src="/images/2026/11/dev-retreat-2026-working.jpg" caption="Humans deciding, agents executing: a typical working session in the meeting room" >}}
+{{< figure src="/images/2026/11/dev-retreat-2026-working.jpg" caption="A typical working session in the meeting room" >}}
 
 ### Sunday: arrivals and the vote
 
@@ -57,7 +57,7 @@ Franziska joined on Tuesday afternoon, just in time for dinner at Mamacitas.
 
 ### Wednesday: SecLang spec day
 
-On Wednesday we worked through the [SecLang specification](https://github.com/seclang-org/seclang-spec) ADRs.
+On Wednesday we worked through the [SecLang specification](https://github.com/seclang-org/seclang-spec) ADRs. AI agents helped with the drafts and the engine-by-engine comparisons; the decisions were ours.
 
 SecLang is the rule language that ModSecurity v2, libmodsecurity3 and Coraza all implement, each a little differently. CRS runs into those differences all the time. The specification records each difference as an ADR and decides how the engines should behave. By the end of the week, **37 SecLang ADRs had moved from *proposed* to *accepted***: 27 on Monday, 9 on Wednesday and one more on Saturday. A few examples:
 
@@ -132,7 +132,7 @@ Dinner was at Hokkaido, Christian's last evening with us.
 
 ### Saturday: review, merge, wrap-up
 
-Saturday was for the last reviews and merges. [AGENTS.md](https://github.com/coreruleset/coreruleset/pull/4956), the repository guidance for AI coding agents, was merged, which suits a retreat run on the AI-assisted model. The release-provenance attestations from Monday's decision were merged too.
+Saturday was for the last reviews and merges. [AGENTS.md](https://github.com/coreruleset/coreruleset/pull/4956), the repository guidance for AI coding agents, was merged. The release-provenance attestations from Monday's decision were merged too.
 
 The week also produced a few smaller changes: `.lock` files are now blocked ([#4962](https://github.com/coreruleset/coreruleset/pull/4962)), the output of PHP's `phpinfo()` is detected ([#4902](https://github.com/coreruleset/coreruleset/pull/4902)), the redirect `SecDefaultAction` example was removed from `crs-setup.conf` ([#4959](https://github.com/coreruleset/coreruleset/pull/4959)), and the backport labels are now documented ([#4957](https://github.com/coreruleset/coreruleset/pull/4957)).
 
