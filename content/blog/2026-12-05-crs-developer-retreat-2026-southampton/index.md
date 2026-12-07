@@ -70,8 +70,6 @@ SecLang is the rule language that ModSecurity v2, libmodsecurity3 and Coraza all
 
 Seven newer ADRs are still proposed, so the [full list](https://github.com/seclang-org/seclang-spec/tree/main/adr) is worth a look if you maintain an engine. Feedback from the engine teams is very welcome.
 
-<!-- TODO: outcome of the HTTP/3 Host header discussion, if it happened -->
-
 Dinner was at Piecaramba!, a pie restaurant. Christian arrived late at night and missed the pies, which we told him about in some detail.
 
 ### Thursday: governance and the roadmap
@@ -87,8 +85,6 @@ In the afternoon, the forecast said rain, and Southampton gave us a perfectly bl
 {{< gallery title="Southampton Old Town" >}}
 
 Back at the hotel, we discussed the **[Roadmap 2026-2027](https://github.com/coreruleset/coreruleset/wiki/Dev-Retreat-Roadmap-2026%E2%80%902027)**. The main proposal is simple to state and big in scope: **v5 is the move to CRSLang**. CRSLang becomes the source of the rule set and SecLang becomes a generated output. The major version marks the change of format, not a batch of rule changes. The promise is behavioural equivalence: same rule IDs, same detections and same anomaly scores as the last v4 release, so your rule exclusions keep working.
-
-<!-- TODO: roadmap decisions as recorded by the room -->
 
 The evening was dinner at Kohinoor of Kerala and then drinks at The Hobbit Pub. Any discussion about which rule is "the one rule to rule them all" was off the record.
 
