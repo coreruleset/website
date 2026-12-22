@@ -53,7 +53,7 @@ The trailing anchor of all three rules now also accepts backslashes and a colon 
 
 Validate file names in the application (reject `\` and `:`), and store uploads outside the webroot under random names. The advisory also contains a custom rule with the fixed regex.
 
-Thanks to [@fzipi](https://github.com/fzipi) for the fix.
+This issue was found by the CRS team while fixing an earlier upload report, and fixed by [@fzipi](https://github.com/fzipi).
 
 ### Match-limit and slow-regex issues
 
@@ -64,17 +64,17 @@ Eight advisories share one cause: a regular expression that can read the same ch
 | [GHSA-96g6-4x2c-2fhw](https://github.com/coreruleset/coreruleset/security/advisories/GHSA-96g6-4x2c-2fhw) | 941160 | A long run of `"` takes quadratic time (about 7 seconds of CPU for a 128 KB body) without reaching the match limit | 7.5 HIGH |
 | [GHSA-4j35-h5q6-mfc4](https://github.com/coreruleset/coreruleset/security/advisories/GHSA-4j35-h5q6-mfc4) | 942330, 942360–942362 | Whitespace, line-break or quote padding exceeds the match limit on ModSecurity v2 and takes seconds on libmodsecurity3 | 6.5 MEDIUM |
 | [GHSA-c45g-2f24-mj29](https://github.com/coreruleset/coreruleset/security/advisories/GHSA-c45g-2f24-mj29) | 941160 | `<` followed by a run of `:` exceeds the match limit | 5.3 MEDIUM |
-| [GHSA-xf3w-pvhr-9rj8](https://github.com/coreruleset/coreruleset/security/advisories/GHSA-xf3w-pvhr-9rj8) | 932125, 932220–932260, 932340–932380 | Runs of quotes, whitespace or `(` in the Unix and Windows command prefixes exceed the match limit | 5.3 MEDIUM |
+| [GHSA-xf3w-pvhr-9rj8](https://github.com/coreruleset/coreruleset/security/advisories/GHSA-xf3w-pvhr-9rj8) | 932125, 932220, 932230–932232, 932235, 932236, 932238, 932239, 932250, 932260, 932340, 932350, 932370, 932371, 932380 | Runs of quotes, whitespace or `(` in the Unix and Windows command prefixes exceed the match limit | 5.3 MEDIUM |
 | [GHSA-gcqw-prm8-pp9m](https://github.com/coreruleset/coreruleset/security/advisories/GHSA-gcqw-prm8-pp9m) | 941310 | A long run of `<` takes quadratic time | 5.3 MEDIUM |
 | [GHSA-r5qm-vwh2-5phm](https://github.com/coreruleset/coreruleset/security/advisories/GHSA-r5qm-vwh2-5phm) | 942190 | The time needed to reach the match limit grows with the limit | 5.3 MEDIUM |
 | [GHSA-grgx-h7f3-45qr](https://github.com/coreruleset/coreruleset/security/advisories/GHSA-grgx-h7f3-45qr) | 933210 | Text after a PHP variable function call exceeds the match limit | 5.3 MEDIUM |
 | [GHSA-xx7v-85hc-25x7](https://github.com/coreruleset/coreruleset/security/advisories/GHSA-xx7v-85hc-25x7) | 934200 | A padded template tag before an SSTI payload exceeds the match limit (v4.26.0 and later) | 5.3 MEDIUM |
 
-All eight are CWE-1333 — Inefficient Regular Expression Complexity. They affect ModSecurity v2 and libmodsecurity3. Coraza uses a regular expression engine that runs in linear time and has no match limit, so these issues don't apply there.
+All eight are CWE-1333 — Inefficient Regular Expression Complexity. They affect ModSecurity v2 and libmodsecurity3. Coraza uses Go's regular expression engine, which runs in linear time and has no match limit, so the match-limit bypasses don't apply to it. Only GHSA-c45g-2f24-mj29 was tested on Coraza (not affected); the CPU cost of the other patterns on Coraza was not measured.
 
 #### Fix
 
-Each rule now reads every run of characters in only one way, or stops a scan at the next place a match could start. The rules match the same attacks as before. The advisories describe each change in detail. Where a fix changes what a rule matches, it is listed in the advisory and in `CHANGES.md`.
+Each rule now reads every run of characters in only one way, or stops a scan at the next place a match could start. Most fixes keep exactly what the rule matches. The fixes for GHSA-xf3w-pvhr-9rj8, GHSA-c45g-2f24-mj29, GHSA-gcqw-prm8-pp9m and GHSA-r5qm-vwh2-5phm change detection at the edges; the advisories and `CHANGES.md` list each change.
 
 On v4.32.0, part of rule 942190 moves to a new rule, **942570** (`exec … xp_cmdshell` and `select … user(`). The LTS line keeps a single rule 942190, because a point release does not add rule IDs for this.
 
@@ -151,6 +151,7 @@ All advisories described above except GHSA-xx7v-85hc-25x7, which does not affect
 Both releases are available on the [CRS GitHub releases page](https://github.com/coreruleset/coreruleset/releases).
 
 - **New rule IDs.** Both releases add rules 942133 and 942134, which now report the SQL tautologies that 942130 and 942131 used to report. v4.32.0 also adds rule 942570. If your exclusions target 942130, 942131 or 942190, review whether they should also cover the new rules.
+- **Command injection rules (932xxx).** The GHSA-xf3w-pvhr-9rj8 fix detects a few new forms (for example a root-level command right after a pipe, `x|/nc`) and stops detecting some rare ones (for example `nohupcmd` or `time)cmd`). If you tune the 932 rules, review the full list in `CHANGES.md`.
 - **Log format.** Rule 942133's log data lists each stored pair as `#N <variable> <left>/<right>`.
 
 If you have questions or concerns, please reach out via the [CRS GitHub repository](https://github.com/coreruleset/coreruleset), in our Slack channel (#coreruleset on [owasp.slack.com](https://owasp.slack.com/)), or on our [mailing list](https://groups.google.com/a/owasp.org/g/modsecurity-core-rule-set-project).
