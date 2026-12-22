@@ -15,7 +15,7 @@ For downloads and installation instructions, please refer to the [Installation](
 
 ## Security fixes
 
-Nine advisories affect both release lines. GHSA-xx7v-85hc-25x7 affects only v4.26.0 and later, so it is fixed in v4.32.0 only. GHSA-2f4p-gfgj-6xh8 affects only the LTS line, so it is fixed in v4.25.3 only. CVE identifiers will be added to the advisories once assigned.
+Nine advisories affect both release lines. GHSA-xx7v-85hc-25x7 affects only v4.26.0 and later, so it is fixed in v4.32.0 only. GHSA-2f4p-gfgj-6xh8 affects only the LTS line, so it is fixed in v4.25.3 only. CVE identifiers have been requested and will be added to the advisories once assigned; assignment currently takes around 12 weeks.
 
 ### Detection bypass across collection variables in the SQL injection rules ([GHSA-xgw6-x86j-693f](https://github.com/coreruleset/coreruleset/security/advisories/GHSA-xgw6-x86j-693f))
 
@@ -91,7 +91,7 @@ Credit goes to:
 
 - [@t3lesph0re](https://github.com/t3lesph0re) for reporting GHSA-96g6-4x2c-2fhw
 - [@zeeemughal](https://github.com/zeeemughal) for reporting GHSA-xf3w-pvhr-9rj8 and GHSA-r5qm-vwh2-5phm, and, with [@mrpremt](https://github.com/mrpremt), GHSA-c45g-2f24-mj29
-- Md. Tawfiqul Bari (Vigilus Labs) for reporting GHSA-4j35-h5q6-mfc4 and proposing the fix
+- Md. Tawfiqul Bari for reporting GHSA-4j35-h5q6-mfc4 and proposing the fix
 - [@theseion](https://github.com/theseion) for the 942190 fix on v4.32.0, and [@fzipi](https://github.com/fzipi) for the other fixes
 
 GHSA-gcqw-prm8-pp9m, GHSA-grgx-h7f3-45qr and GHSA-xx7v-85hc-25x7 were found by the CRS team.
